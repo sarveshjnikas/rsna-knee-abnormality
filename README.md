@@ -23,13 +23,13 @@ flowchart TD
     P --> W[Window model<br/>ConvNeXt-T over 3-slice windows<br/>+ per-finding attention]
     ST --> W
     W -- out-of-fold predictions --> ST
-    W --> B[Rank blend of model families]
+    W --> B[Per-finding blend of model families]
 ```
 
 - **Labels:** an LLM extracts one of 5 states per finding from each report. Gold-58 AUC 0.872, total cost $8.68.
 - **Self-training:** report labels are mixed with image-model out-of-fold predictions, with weights set per finding (+0.011 LB).
 - **Model:** 2.5D ConvNeXt-Tiny over 3-slice windows from all views, with attention pooling per finding.
-- **Blend:** rank average of model families trained on different labels.
+- **Blend:** per-finding average of model families trained on different labels; a family can vote on only some findings.
 
 Details: [docs/approach.md](docs/approach.md).
 
@@ -40,7 +40,7 @@ Details: [docs/approach.md](docs/approach.md).
 | Baseline (EfficientNet-B0, LLM labels) | 0.924 | 0.911 |
 | Self-training round 2 | 0.935 | 0.921 |
 | Window ConvNeXt-T | 0.948 | 0.935 |
-| Final rank blend | **0.951** | **0.940** |
+| Final blend | **0.951** | **0.940** |
 | *1st place, for reference* | *0.967* | *0.958* |
 
 ## Layout

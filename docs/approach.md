@@ -27,7 +27,7 @@ flowchart TD
     P --> W[Window model<br/>ConvNeXt-T over 3-slice windows<br/>+ per-finding attention]
     ST --> W
     W -- out-of-fold predictions --> ST
-    W --> B[Rank blend of<br/>model families]
+    W --> B[Per-finding blend of<br/>model families]
     B --> S[submission.csv]
 ```
 
@@ -55,7 +55,7 @@ flowchart TD
 Report labels and image-model predictions make *different* errors. On gold-dev, report labels alone score 0.885, image predictions alone 0.916, and a 50/50 mix **0.933**. Each round re-labels the training set with the current models' out-of-fold predictions, using per-finding weights: 0.5 for tears, OA and synovitis, 0.1 for effusion, cyst, contusion and fracture. A stronger teacher is used each round.
 
 ### 6. Blending ([`kaggle/blend`](../kaggle/blend))
-The metric only cares about ranking, so families are **rank-averaged**. Members are only added if they correlate clearly below 0.99 with the current blend.
+Families are **averaged per finding** (`blend_families` in `infer.py`); a family can vote on only the findings it is good at. Members are only added if they correlate clearly below 0.99 with the current blend.
 
 
 ## Running it
