@@ -41,7 +41,7 @@ Details: [docs/approach.md](docs/approach.md).
 | Self-training round 2 | 0.935 | 0.921 |
 | Window ConvNeXt-T | 0.948 | 0.935 |
 | Final blend | **0.951** | **0.940** |
-| *1st place, for reference* | *0.967* | *0.958* |
+| *1st place, for reference* | *0.969* | *0.960* |
 
 ## Layout
 

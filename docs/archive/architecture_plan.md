@@ -1,4 +1,6 @@
-# Architecture
+# Architecture plan (early October)
+
+> The original plan, kept for the record. The final design is in [approach.md](../approach.md).
 
 Predict 12 knee-MRI findings per study. Metric: macro AUC over the 12 labels.
 Train studies have reports; test studies have images only. Only 58 of 4,407 train studies carry real (image-based) labels.
@@ -9,7 +11,7 @@ Train studies have reports; test studies have images only. Only 58 of 4,407 trai
 TRAIN                                                          TEST (Kaggle notebook, offline, <= 9 h)
 
 reports (4,407) ──► LLM labeller ──► per-label mapping ──► soft labels (4,349)
-                     (4 states +      (fit on gold-dev)            │
+                     (5 states +      (fit on gold-dev)            │
                       evidence)                                    ▼
 DICOM ──► preprocess ──► series slots ──► 2.5D model ──► 12 logits ◄── BCE on soft labels
           sort slices      sag/cor/axi      2D CNN per slice,
@@ -33,7 +35,7 @@ DICOM ──► preprocess ──► series slots ──► 2.5D model ──►
 | 7 | Evaluation + ensembling | `src/rsna_knee/evaluate.py` | ☐ |
 | 8 | Inference notebook | `kaggle/inference.ipynb` | ☐ |
 
-Decisions and their evidence: [decisions.md](decisions.md). Scores: [experiments.md](experiments.md).
+Decisions and their evidence: [decisions.md](../decisions.md). Scores: [experiments.md](../experiments.md).
 
 ## Plan
 

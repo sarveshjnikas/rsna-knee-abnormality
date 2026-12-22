@@ -1,6 +1,6 @@
 # RSNA Knee: what we learnt
 
-**Final:** public LB 0.951 / **private 0.940** (Y29, Y30). The public bronze line was 0.956. All models are our own (ConvNeXt-T window models), with no public notebooks or blends. 1st place (Team Kangaroo) scored public 0.967 / private 0.958; their single ConvNeXt-T at 256 px scored 0.964 / 0.954.
+**Final:** public LB 0.951 / **private 0.940** (Y29, Y30). The public bronze line was 0.956. All models are our own (ConvNeXt-T window models), with no public notebooks or blends. 1st place (Team Kangaroo) scored public 0.969 / private 0.960 on the final leaderboard; their single ConvNeXt-T at 256 px scored 0.964 / 0.954.
 
 ## Post-mortem vs the winners (written 2026-10-29)
 
@@ -8,7 +8,7 @@ Source: the 1st-place write-up (kaggle.com/competitions/rsna-knee-abnormality-de
 
 | Fact | Evidence |
 |---|---|
-| We did not overfit the public LB | Public to private drop: ours 0.011 (0.951 to 0.940), theirs 0.009 (0.967 to 0.958) |
+| We did not overfit the public LB | Public to private drop: ours 0.011 (0.951 to 0.940), theirs 0.009 (0.969 to 0.960) |
 | The backbone was not the gap | Their single model was the same family (ConvNeXt-T) and beat our whole ensemble by 0.014 private |
 | Our labels were text-only | Report-text LLM labeller: gold-58 AUC 0.872, $8.68. Theirs: an agent per study viewed the slices plus the report: gold-58 AUC 0.93-0.94 |
 | We had no localisation supervision | They had agents draw 3D ROI boxes (751 studies) and lesion boxes (111,029 boxes), trained a detector, cropped around the anatomy and pooled features inside each finding's box. We used a fixed 140 mm crop and 43 sampled windows |

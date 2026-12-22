@@ -6,7 +6,7 @@
 - Our own models only; we may copy ideas, never public notebooks or blends.
 - Every component must be explainable in an interview.
 
-Read with: `docs/experiments.md` (full log), `docs/architecture.md`, `docs/decisions.md`, `docs/codex_reviews.md`, `docs/radiology/notes.md`.
+Read with: `docs/experiments.md` (full log), `docs/archive/architecture_plan.md`, `docs/decisions.md`, `docs/codex_reviews.md`, `docs/radiology/notes.md`.
 
 ## 1. Where we are
 
